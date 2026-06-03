@@ -103,10 +103,7 @@ def show_locations():
         
         locations = []
         for row in rows:
-            location = dict(row)
-            location["latitude"] = float(row["latitude"])
-            location["longitude"] = float(row["longitude"])
-            locations.append(location)
+            locations.append(dict(row))
 
         return jsonify({"locations": locations}), 200
     except Exception as ex:
