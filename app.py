@@ -128,9 +128,9 @@ def sign_up():
         user_primary_location = request.form.get("primary_location", "")
         user_payment_method = request.form.get("payment", "")
 
-        access_to_all_washes = 1 if request.form.get("access_to_all_washes") else 0
-        terms_accepted = 1 if request.form.get("terms_accepted") else 0
-        offers_accepted = 1 if request.form.get("offers_accepted") else 0
+        access_to_all_washes = 1 if request.form.get("access_to_all_washes") == "1" else 0
+        terms_accepted = 1 if request.form.get("terms_accepted") == "1" else 0
+        offers_accepted = 1 if request.form.get("offers_accepted") == "1" else 0
 
         membership_created_at = int(time.time())
         user_created_at = int(time.time())
