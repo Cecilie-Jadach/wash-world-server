@@ -42,11 +42,6 @@ def login():
         if row["user_verified_at"] == 0:
             return jsonify({"error": "Please verify your email before logging in"}), 401
 
-        user = {
-            "user_email": row["user_email"],
-            "user_password": row["user_password"]
-            }
-
         access_token = create_access_token(identity=row["user_pk"])
         return jsonify(access_token=access_token), 200
 
@@ -157,10 +152,7 @@ def sign_up():
         
         user_pk = uuid.uuid4().hex
         user_verification_key = uuid.uuid4().hex
-        ic(user_verification_key)
-
         user_reset_password_key = uuid.uuid4().hex
-        ic(user_reset_password_key)
 
         db, cursor = x.db()
         q_user = "INSERT INTO users VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s )"
@@ -471,7 +463,6 @@ def delete_license_plate(plate):
 def update_membership():
     try:
         user_pk = get_jwt_identity()
-        if not user_pk: return jsonify({"error": "Unauthorized"}), 401
 
         parts = []
         values = []
@@ -483,8 +474,8 @@ def update_membership():
             parts.append("user_membership = %s")
             values.append(user_membership)
 
-        parts.append("membership_updated_at = %s")
-        values.append(membership_updated_at)
+            parts.append("membership_updated_at = %s")
+            values.append(membership_updated_at)
         
         partial_query = ", ".join(parts)
 
@@ -492,13 +483,12 @@ def update_membership():
 
         values.append(user_pk)
 
+        db, cursor = x.db()
         q = f"""
             UPDATE users
             SET	{partial_query}
             WHERE user_pk = %s
         """
-        
-        db, cursor = x.db()
         cursor.execute(q, values)
         db.commit()
 
