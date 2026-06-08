@@ -91,7 +91,8 @@ def show_locations():
         q = """
             SELECT wash_world_locations.*, location_busyness.busyness_status 
             FROM wash_world_locations 
-            INNER JOIN location_busyness ON wash_world_locations.location_busyness_fk = location_busyness.busyness_fk
+            INNER JOIN location_busyness ON wash_world_locations.location_busyness_fk = location_busyness.busyness_pk
+            ORDER BY location_name ASC
             """
         cursor.execute(q, ())
         rows = cursor.fetchall()
