@@ -1,4 +1,7 @@
-from flask import request, make_response
+from flask import make_response
+
+#Den officielle Python-driver til MySQL/MariaDB. 
+#Det er den der gør det muligt at oprette forbindelse til din database og køre SQL-forespørgsler fra Python.
 import mysql.connector
 import re # Regular expressions also called Regex
 from functools import wraps
@@ -38,14 +41,22 @@ def no_cache(view):
     return no_cache_view
 
 ############################## EMAIL
+#Tjekker det at der er tegn før @, et @-tegn, og et gyldigt domæne efter.
 REGEX_EMAIL = "^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$"
+#funktion der tager en email-streng som input.
 def validate_email( email ):
+    #.strip() removes any leading, and trailing whitespaces - Fjerner mellemrum i starten og slutningen af emailen
     email = email.strip()
+    #Tjekker om emailen matcher regex-mønsteret
     if not re.match(REGEX_EMAIL, email): 
+        #... hvis den ikke matcher kastes en fejl med beskeden "company_exception email". 
+        #Denne specifikke tekst bruges nedenfor i login-funktionen til at identificere præcis hvilken fejl der skete.
         raise Exception("company_exception email")
+    #Hvis emailen er gyldig, returneres den rengjorte email
     return email
 
 ############################## PASSWORD
+#regex that allows letters from a-z and numbers from 0-9 and the danish letters æøå [a-z0-9æøå]
 USER_PASSWORD_MIN = 8
 USER_PASSWORD_MAX = 50
 REGEX_USER_PASSWORD = f"^.{{{USER_PASSWORD_MIN},{USER_PASSWORD_MAX}}}$"
