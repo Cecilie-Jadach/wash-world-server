@@ -82,8 +82,6 @@ def login():
         if row["user_verified_at"] == 0:
             return jsonify({"error": "Please verify your email before logging in"}), 401
 
-        #Opretter en JWT-token med brugerens user_pk som identitet, og returnerer den til frontend. 
-        #Det er denne token frontend gemmer i localStorage og sender med i fremtidige requests.
         access_token = create_access_token(identity=row["user_pk"])
         return jsonify(access_token=access_token), 200
 
@@ -146,7 +144,7 @@ def show_locations():
         q = """
             SELECT wash_world_locations.*, location_busyness.busyness_status 
             FROM wash_world_locations 
-            INNER JOIN location_busyness ON wash_world_locations.location_busyness_fk = location_busyness.busyness_fk
+            INNER JOIN location_busyness ON wash_world_locations.location_busyness_fk = location_busyness.busyness_pk
             ORDER BY location_name ASC
             """
         cursor.execute(q, ())
@@ -208,10 +206,7 @@ def sign_up():
         
         user_pk = uuid.uuid4().hex
         user_verification_key = uuid.uuid4().hex
-        # ic(user_verification_key)
-
         user_reset_password_key = uuid.uuid4().hex
-        # ic(user_reset_password_key)
 
         db, cursor = x.db()
         q_user = "INSERT INTO users VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s )"
@@ -534,7 +529,6 @@ def delete_license_plate(plate):
 def update_membership():
     try:
         user_pk = get_jwt_identity()
-        # if not user_pk: return jsonify({"error": "Unauthorized"}), 401
 
         #To tomme lister der bruges til at bygge SQL-forespørgslen dynamisk. 
         #parts samler kolonne-opdateringer som strenge, values samler de tilhørende værdier.
@@ -551,7 +545,7 @@ def update_membership():
         if user_membership:
             parts.append("user_membership = %s")
             values.append(user_membership)
-            
+
             parts.append("membership_updated_at = %s")
             values.append(membership_updated_at)
         
