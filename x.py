@@ -1,8 +1,7 @@
-from flask import request, make_response
+from flask import make_response
 import mysql.connector
 import re # Regular expressions also called Regex
 from functools import wraps
-from datetime import datetime
 
 from icecream import ic
 ic.configureOutput(prefix=f"_____ | ", includeContext=True)
