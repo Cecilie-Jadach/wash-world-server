@@ -79,6 +79,7 @@ def show_profile():
             "user_phone": row["user_phone"],
             "user_membership": row["user_membership"],
             "user_primary_location": row["user_primary_location"],
+            "user_payment_method": row["user_payment_method"],
             "membership_pause_months": row["membership_pause_months"],
             "membership_paused_at": row["membership_paused_at"],
             "membership_reactivated_at": row["membership_reactivated_at"],
