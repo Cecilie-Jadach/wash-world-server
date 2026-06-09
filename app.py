@@ -121,8 +121,19 @@ def show_profile():
 
         if not row:
             return jsonify({"error": "User not found"}), 404
-
-        return jsonify(dict(row)), 200
+        
+        user = {
+            "user_email": row["user_email"],
+            "user_phone": row["user_phone"],
+            "user_membership": row["user_membership"],
+            "user_primary_location": row["user_primary_location"],
+            "membership_pause_months": row["membership_pause_months"],
+            "membership_paused_at": row["membership_paused_at"],
+            "membership_reactivated_at": row["membership_reactivated_at"],
+            "membership_updated_at": row["membership_updated_at"],
+            }
+        
+        return jsonify(user), 200
     except Exception as ex: 
         ic(ex)
         return jsonify({"error": "System under maintenance"}), 500
@@ -149,10 +160,23 @@ def show_locations():
             """
         cursor.execute(q, ())
         rows = cursor.fetchall()
-        
+
         locations = []
         for row in rows:
-            locations.append(dict(row))
+            location = {
+            "location_name": row["location_name"],
+            "location_address": row["location_address"],
+            "location_postal_code": row["location_postal_code"],
+            "location_city": row["location_city"],
+            "location_washrooms": row["location_washrooms"],
+            "location_self_washing": row["location_self_washing"],
+            "location_operation_status": row["location_operation_status"],
+            "location_operation_status_message": row["location_operation_status_message"],
+            "latitude": row["latitude"],
+            "longitude": row["longitude"],
+            "busyness_status": row["busyness_status"]
+            }
+            locations.append(location)
 
         return jsonify({"locations": locations}), 200
     except Exception as ex:
